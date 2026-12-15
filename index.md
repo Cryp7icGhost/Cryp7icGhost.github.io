@@ -1,4 +1,3 @@
-
 ---
 title: "Security Engineering Journal"
 layout: single
