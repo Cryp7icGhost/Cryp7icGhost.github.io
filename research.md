@@ -4,8 +4,6 @@ permalink: /research
 layout: single
 ---
 
-# Research
-
 A collection of cybersecurity research,
 technical investigations and independent studies.
 
