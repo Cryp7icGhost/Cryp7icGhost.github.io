@@ -1,7 +1,3 @@
----
-permalink: /about/
----
-
 # About Me
 
 I am a cybersecurity student interested in
