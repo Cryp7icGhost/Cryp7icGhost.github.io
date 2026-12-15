@@ -1,0 +1,67 @@
+
+# Site identity
+title: "Security Engineering Journal"
+subtitle: "Research | Engineering | Exploration"
+name: "TADIWA MAPANZURE"
+description: >-
+  Personal cybersecurity journal documenting technical
+  research, security engineering, practical experiments
+  and continuous learning.
+
+url: "https://Cryp7icGhost.github.io"
+baseurl: ""
+
+# Theme
+remote_theme: "mmistakes/minimal-mistakes@4.28.1"
+minimal_mistakes_skin: "dark"
+
+# Build settings
+markdown: kramdown
+timezone: Africa/Harare
+
+plugins:
+  - jekyll-include-cache
+  - jekyll-remote-theme
+
+# Author profile
+author:
+  name: "TADIWA MAPANZURE"
+  bio: "Cybersecurity student | Security Engineering"
+  location: "Zimbabwe"
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/Cryp7icGhost"
+
+# Site appearance
+locale: "en-US"
+search: true
+breadcrumbs: true
+words_per_minute: 200
+
+# Reading and article settings
+read_more: "Read more"
+teaser: /assets/images/default-teaser.png
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      comments: false
+      share: true
+      related: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
+
+# Footer
+footer:
+  since: 2026
+
