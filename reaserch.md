@@ -1,8 +1,7 @@
 
 ---
 title: "Research"
-permalink: /research.html
-layout: single
+permalink: /research/
 ---
 
 # Research
