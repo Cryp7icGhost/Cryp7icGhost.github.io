@@ -1,0 +1,16 @@
+
+main:
+  - title: "Home"
+    url: /
+
+  - title: "Articles"
+    url: /year-archive/
+
+  - title: "Research"
+    url: /research/
+
+  - title: "Projects"
+    url: /projects/
+
+  - title: "About"
+    url: /about/
