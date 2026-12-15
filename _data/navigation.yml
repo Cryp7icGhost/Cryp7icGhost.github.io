@@ -7,10 +7,10 @@ main:
     url: /year-archive/
 
   - title: "Research"
-    url: /research.md
+    url: /research/
 
   - title: "Projects"
-    url: /projects.md
+    url: /projects/
 
   - title: "About"
-    url: /about.md
+    url: /about/
