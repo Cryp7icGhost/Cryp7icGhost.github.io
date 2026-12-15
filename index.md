@@ -3,6 +3,7 @@ layout: home
 author_profile: true
 title: "Home"
 ---
+
 ---
 Title: Technical Journal
 ---
