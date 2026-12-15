@@ -3,8 +3,6 @@ title: "Projects"
 permalink: /projects/
 ---
 
-# Projects
-
 A collection of practical engineering projects,
 security tools and technical experiments.
 
