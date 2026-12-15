@@ -1,6 +1,6 @@
 
 ---
-title: Technical Journal
+Title: Technical Journal
 ---
 
 # Welcome to My Technical Journal
