@@ -1,4 +1,3 @@
-
 ---
 title: "Building a Local Certificate Authority for Monkeytype"
 date: 2026-12-15
