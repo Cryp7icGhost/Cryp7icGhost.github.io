@@ -109,7 +109,7 @@ classes: wide
     <li>
       <strong>Articles</strong> —
       Technical articles, tutorials and lab documentation.
-      <a href="/year-archive/">Browse articles</a>
+      <a href="/year-archive">Browse articles</a>
     </li>
 
     <li>
@@ -132,7 +132,7 @@ classes: wide
     from practical cybersecurity work are published here.
   </p>
 
-  <a href="/year-archive/">Explore all articles &rarr;</a>
+  <a href="/year-archive">Explore all articles &rarr;</a>
 
 </section>
 
