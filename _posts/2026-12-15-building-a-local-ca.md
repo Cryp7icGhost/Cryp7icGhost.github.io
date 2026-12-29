@@ -82,7 +82,7 @@ For example:
 Although the scheme and port remain the same, the hostname changes. Consequently, the browser treats these URLs as different origins.
 
 ```mermaid
-flowchart TB
+flowchart TD
     A["http://localhost:31800"] --> B["Scheme: http"]
     A --> C["Host: localhost"]
     A --> D["Port: 31800"]
@@ -181,10 +181,10 @@ The following checks are useful:
 | "typeof crypto.randomUUID" | Checks whether the UUID generation function is available |
 
 
-##### Screenshot with the checks shown in the host browser
+Screenshot with the checks shown in the host browser
 ![Screenshot with the checks shown](/assets/images/monkeytype/Initial%20problem.png)
 
-##### Screenshot with the same checks in the Ubuntu browser
+Screenshot with the same checks in the Ubuntu browser
 ![](/assets/images/monkeytype/Ubuntu_status.png)
 
 ## 4.0.3 Observations
@@ -199,7 +199,7 @@ The problem therefore required a solution at the HTTPS and certificate-trust lev
 
 # 5.0.0 Implementation
 
-### Certificate Authority(CA)
+## Certificate Authority(CA)
 
 A **Certificate Authority** is an entity responsible for issuing and signing **digital certificates**.
 
@@ -213,7 +213,7 @@ Your browser needs a way to establish that the public key presented by the serve
 
 A CA helps establish that association by digitally signing a certificate containing the server's identity and *public key*.
 
-#### What is a Root Certificate Authority?
+### What is a Root Certificate Authority?
 A Root CA is the starting point of a certificate trust hierarchy.
 
 It is generally represented by a self-signed certificate and has the authority to sign subordinate CA certificates or end-entity certificates, depending on its configuration and intended use.
@@ -227,7 +227,7 @@ My trust hierarchy will be:
 - Caddy: Presents the server certificate to connecting clients.
 - Kali: Trusts the Root CA and uses it to validate the server certificate.
 
-#### Why create my own Root CA?
+### Why create my own Root CA?
 I originally encountered a browser security issue because Monkeytype was being accessed over HTTP through a private IP address.
 
 I wanted to access it over HTTPS using a local hostname.
@@ -242,7 +242,7 @@ There is one important distinction:
 
 I must separately install its public certificate into the client's trust store.
 
-#### Understanding the files I will generate
+### Understanding the files I will generate
 Before executing OpenSSL commands, you should understand the purpose of each file.
 
 | File |	Purpose |
@@ -259,7 +259,7 @@ The relationship is important:
 - The server's private key corresponds to the public key in its CSR and certificate.
 - Kali trusts the Root CA certificate, not the server's private key.
 
-#### How the pieces work together
+### How the pieces work together
 ![](https://lanit.com.vn/wp-content/uploads/2023/08/csr-1.png)
 1. Create a Root CA key pair.
 2. Create a self-signed Root CA certificate.
@@ -269,7 +269,7 @@ The relationship is important:
 6. Caddy presents the resulting server certificate.
 7. Kali validates the certificate using its trusted Root CA.
 
-### Implementation of proposed solution
+## Implementation of proposed solution
 
 The solution involved creating a local certificate authority, issuing a server certificate for a local hostname, `monkeytype.local`, configuring Caddy as a reverse proxy and establishing trust for the CA certificate on the client machine.
 
@@ -691,7 +691,7 @@ sudo ss -tulpn | grep ':443'
 
 ------------------------------------------------------------------------
 
-## Part B --- Kali Linux host commands (Commands here won't have screenshots for security reasons)
+# Part B --- Kali Linux host commands (Commands here won't have screenshots for security reasons)
 
 ## 5.1.1 Add the local hostname mapping
 
