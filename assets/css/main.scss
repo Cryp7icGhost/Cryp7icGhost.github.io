@@ -122,7 +122,202 @@ hr,
   color: #101713;
 }
 
-/* Theme toggle */
+
+/* =========================================
+   SECURITY ENGINEERING JOURNAL
+   Terminal-inspired theme
+   ========================================= */
+
+/* Image sizing */
+.article-image {
+  max-height: 350px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 1.5rem auto;
+}
+
+/* =========================================
+   THEME VARIABLES
+   ========================================= */
+
+/* Dark mode */
+:root {
+  color-scheme: dark;
+
+  --site-bg: #101713;
+  --site-surface: #17231c;
+  --site-surface-alt: #1d2b22;
+  --site-text: #e5f0e8;
+  --site-muted: #a5b8aa;
+  --site-accent: #55d68a;
+  --site-border: #34463a;
+  --site-code-bg: #0b110d;
+}
+
+/* Light mode */
+html.theme-light {
+  color-scheme: light;
+
+  --site-bg: #f3f5f0;
+  --site-surface: #ffffff;
+  --site-surface-alt: #e5ece4;
+  --site-text: #17251c;
+  --site-muted: #586b5d;
+  --site-accent: #247747;
+  --site-border: #d5ded5;
+  --site-code-bg: #e9eee8;
+}
+
+/* =========================================
+   GLOBAL STYLING
+   ========================================= */
+
+html,
+body {
+  background-color: var(--site-bg);
+  color: var(--site-text);
+}
+
+body {
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+/* Main content areas */
+#main,
+.initial-content,
+.page,
+.archive,
+.page__inner-wrap {
+  background-color: var(--site-bg);
+  color: var(--site-text);
+}
+
+/* =========================================
+   TYPOGRAPHY AND LINKS
+   ========================================= */
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--site-text);
+}
+
+p,
+li,
+.page__content {
+  color: var(--site-text);
+}
+
+a {
+  color: var(--site-accent);
+}
+
+a:hover {
+  color: var(--site-text);
+}
+
+.page__meta,
+.page__date,
+.archive__item-excerpt {
+  color: var(--site-muted);
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.masthead,
+.greedy-nav {
+  background: var(--site-bg);
+  border-bottom: 1px solid var(--site-border);
+}
+
+.greedy-nav a,
+.masthead__menu-item a {
+  color: var(--site-text);
+}
+
+.greedy-nav a:hover {
+  color: var(--site-accent);
+}
+
+/* =========================================
+   CODE BLOCKS
+   ========================================= */
+
+pre,
+.highlight {
+  background: var(--site-code-bg);
+  border: 1px solid var(--site-border);
+  border-radius: 6px;
+}
+
+code {
+  background: var(--site-surface-alt);
+  color: var(--site-accent);
+}
+
+/* =========================================
+   TABLES
+   ========================================= */
+
+table {
+  color: var(--site-text);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--site-border);
+}
+
+/* =========================================
+   TABLE OF CONTENTS
+   ========================================= */
+
+.toc {
+  background: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: 6px;
+  color: var(--site-text);
+}
+
+.toc__menu a {
+  color: var(--site-muted);
+}
+
+.toc__menu a:hover {
+  color: var(--site-accent);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.page__footer {
+  background: var(--site-surface);
+  border-top: 1px solid var(--site-border);
+  color: var(--site-muted);
+}
+
+/* =========================================
+   GENERAL ELEMENTS
+   ========================================= */
+
+hr {
+  border-color: var(--site-border);
+}
+
+::selection {
+  background: var(--site-accent);
+  color: #101713;
+}
+
+/* =========================================
+   THEME TOGGLE
+   ========================================= */
+
 .theme-toggle {
   position: fixed;
   right: 22px;
