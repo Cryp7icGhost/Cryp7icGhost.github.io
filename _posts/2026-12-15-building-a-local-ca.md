@@ -199,7 +199,7 @@ The problem therefore required a solution at the HTTPS and certificate-trust lev
 
 # 5.0.0 Implementation
 
-## Certificate Authority(CA)
+### Certificate Authority(CA)
 
 A **Certificate Authority** is an entity responsible for issuing and signing **digital certificates**.
 
@@ -213,7 +213,7 @@ Your browser needs a way to establish that the public key presented by the serve
 
 A CA helps establish that association by digitally signing a certificate containing the server's identity and *public key*.
 
-### What is a Root Certificate Authority?
+#### What is a Root Certificate Authority?
 A Root CA is the starting point of a certificate trust hierarchy.
 
 It is generally represented by a self-signed certificate and has the authority to sign subordinate CA certificates or end-entity certificates, depending on its configuration and intended use.
@@ -227,7 +227,7 @@ My trust hierarchy will be:
 - Caddy: Presents the server certificate to connecting clients.
 - Kali: Trusts the Root CA and uses it to validate the server certificate.
 
-### Why create my own Root CA?
+#### Why create my own Root CA?
 I originally encountered a browser security issue because Monkeytype was being accessed over HTTP through a private IP address.
 
 I wanted to access it over HTTPS using a local hostname.
@@ -242,7 +242,7 @@ There is one important distinction:
 
 I must separately install its public certificate into the client's trust store.
 
-### Understanding the files I will generate
+#### Understanding the files I will generate
 Before executing OpenSSL commands, you should understand the purpose of each file.
 
 | File |	Purpose |
@@ -259,7 +259,7 @@ The relationship is important:
 - The server's private key corresponds to the public key in its CSR and certificate.
 - Kali trusts the Root CA certificate, not the server's private key.
 
-### How the pieces work together
+#### How the pieces work together
 ![](https://lanit.com.vn/wp-content/uploads/2023/08/csr-1.png)
 1. Create a Root CA key pair.
 2. Create a self-signed Root CA certificate.
@@ -269,7 +269,7 @@ The relationship is important:
 6. Caddy presents the resulting server certificate.
 7. Kali validates the certificate using its trusted Root CA.
 
-## Implementation of proposed solution
+### Implementation of proposed solution
 
 The solution involved creating a local certificate authority, issuing a server certificate for a local hostname, `monkeytype.local`, configuring Caddy as a reverse proxy and establishing trust for the CA certificate on the client machine.
 
@@ -315,7 +315,7 @@ This means the application can continue listening on its existing HTTP port insi
     └── monkeytype.key
 ```
 
-### Kali host
+#### Kali host
 
 ``` text
 /etc/hosts
@@ -325,7 +325,7 @@ This means the application can continue listening on its existing HTTP port insi
 
 ------------------------------------------------------------------------
 
-## Part A --- Ubuntu VM commands
+# Part A --- Ubuntu VM commands
 ## 5.0.1 Installing Caddy
 
 The VM was Ubuntu 22.04.5 LTS (`jammy`, `amd64`). Caddy was installed
