@@ -6,3 +6,138 @@
   display: block;
   margin: 1.5rem auto;
 }
+
+
+/* =========================================
+   SECURITY ENGINEERING JOURNAL
+   Terminal-inspired theme
+   ========================================= */
+
+/* Dark theme: default */
+:root {
+  color-scheme: dark;
+
+  --site-bg: #101713;
+  --site-surface: #17231c;
+  --site-surface-alt: #1d2b22;
+  --site-text: #e5f0e8;
+  --site-muted: #a5b8aa;
+  --site-accent: #55d68a;
+  --site-border: #34463a;
+  --site-code-bg: #0b110d;
+}
+
+/* Light theme */
+html.theme-light {
+  color-scheme: light;
+
+  --site-bg: #f3f5f0;
+  --site-surface: #ffffff;
+  --site-surface-alt: #e5ece4;
+  --site-text: #17251c;
+  --site-muted: #586b5d;
+  --site-accent: #247747;
+  --site-border: #d5ded5;
+  --site-code-bg: #e9eee8;
+}
+
+/* Main page */
+html,
+body {
+  background-color: var(--site-bg);
+  color: var(--site-text);
+}
+
+body {
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+/* Links */
+a {
+  color: var(--site-accent);
+}
+
+a:hover {
+  color: var(--site-text);
+}
+
+/* Main content surfaces */
+.page,
+.archive__item,
+.author__content {
+  color: var(--site-text);
+}
+
+/* Navigation */
+.masthead,
+.greedy-nav {
+  background: var(--site-bg);
+  border-bottom: 1px solid var(--site-border);
+}
+
+.greedy-nav a,
+.masthead__menu-item a {
+  color: var(--site-text);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--site-text);
+}
+
+/* Code blocks */
+pre,
+.highlight {
+  background: var(--site-code-bg);
+  border: 1px solid var(--site-border);
+  border-radius: 6px;
+}
+
+/* Inline code */
+code {
+  background: var(--site-surface-alt);
+  color: var(--site-accent);
+}
+
+/* Tables */
+table {
+  color: var(--site-text);
+}
+
+th, td {
+  border-bottom: 1px solid var(--site-border);
+}
+
+/* Borders and separators */
+hr,
+.page__meta,
+.archive__item-excerpt {
+  border-color: var(--site-border);
+}
+
+/* Selection */
+::selection {
+  background: var(--site-accent);
+  color: #101713;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1000;
+  padding: 10px 15px;
+  border: 1px solid var(--site-border);
+  border-radius: 6px;
+  background: var(--site-surface);
+  color: var(--site-accent);
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.theme-toggle:hover {
+  background: var(--site-surface-alt);
+}
