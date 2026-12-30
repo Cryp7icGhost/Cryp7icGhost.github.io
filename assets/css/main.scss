@@ -1,3 +1,12 @@
+---
+# Front matter: tells Jekyll to process this file
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
 .article-image {
   max-height: 350px;
   width: auto;
@@ -335,4 +344,45 @@ hr {
 
 .theme-toggle:hover {
   background: var(--site-surface-alt);
+}
+
+/* =========================================
+   HOMEPAGE — INTRODUCTION
+   ========================================= */
+
+.home-intro {
+  max-width: 900px;
+  margin: 3.5rem auto 5rem;
+  padding: 2rem 0;
+}
+
+.terminal-label {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--site-accent);
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-lead {
+  max-width: 780px;
+  color: var(--site-text);
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 600px) {
+  .home-intro {
+    margin: 2rem auto 3rem;
+    padding: 1rem 0;
+  }
+
+  .home-lead {
+    line-height: 1.55;
+  }
 }
