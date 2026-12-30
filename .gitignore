@@ -1,0 +1,15 @@
+# Bundler dependencies
+/vendor/bundle/
+
+# Bundler local configuration
+.bundle/
+
+# Jekyll generated files
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Operating system files
+.DS_Store
+Thumbs.db
