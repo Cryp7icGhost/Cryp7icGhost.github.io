@@ -488,3 +488,30 @@ hr {
   display: inline-block;
   font-weight: 600;
 }
+
+/* =========================================
+   HOMEPAGE — SIGNATURE
+   ========================================= */
+
+.home-signature {
+  max-width: 900px;
+  margin: 3rem auto 2rem;
+  text-align: center;
+}
+
+.home-signature .terminal-label {
+  margin-bottom: 0.5rem;
+}
+
+.home-signature p {
+  color: var(--site-muted);
+}
+
+/* =========================================
+   THEME FIX — PAGE TITLE LINKS
+   ========================================= */
+
+.page__title,
+.page__title a {
+  color: var(--site-text);
+}
