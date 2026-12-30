@@ -104,13 +104,13 @@ The distinction is important because browsers use origins as security boundaries
 
 #### Understanding secure contexts
 
- *[Secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts)* is web platform concept that is, a browser context which the browser considers sufficiently authenticated and confidentiality guaranteed that it exposes powerful gated APIs to it. 
+ *[Secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts)* is web platform concept, that is, a browser context which the browser considers sufficiently authenticated and confidentiality guaranteed that it exposes powerful gated APIs to it. 
  
  The idea is to keep features like geolocation, camera/microphone access and crypto.randomUUID() away from content that may have been tampered with. The rules for secure context are defined in the **[W3C Secure Contexts spec](https://www.w3.org/TR/secure-contexts/)** and one of the core points is **Delivered over a potentially trustworthy origin and environment**: 
  
  That means `https://` and `wss://` URLs, plus `file://` URLs are "generally considered secure". Also, loopback addresses: `http://localhost, http://127.0.0.1,` and `http://[::1]` are treated as trustworthy because the traffic never leaves the machine. 
  
- In my setup the the Ubuntu VM's browser accessed Monkeytype through `localhost` which receives this treatment. The Kali host, however, accessed the application through the VM's private IP address over HTTP.
+ In my setup the Ubuntu VM's browser accessed Monkeytype through `localhost` which receives this treatment. The Kali host, however, accessed the application through the VM's private IP address over HTTP.
  
  A private IP does not automatically receive the same secure-context treatment. As a result, the browser did not consider the host accessed application a secure-context.
  
@@ -124,14 +124,14 @@ The investigation had the following objectives:
 - Understand the relationship between browser origins and secure contexts.
 - Configure a local HTTPS endpoint for Monkeytype.
 - Create and use a private Certificate Authority(CA) to issue a certificate for the local hostname.
-- Configure Caddy to act a a reverse proxy for the application.
+- Configure Caddy to act as a reverse proxy for the application.
 - Verify that the browser trusted the certificate and exposed `crypto.randomUUID()`
 
 ## 2.0.3 Scope and Limitations
 
 This investigation focuses on providing trusted HTTPS access to a locally hosted Docker application. 
 
-The implementation uses a private CA and a locally issued server certificate. It is intended for a controlled homelab environment rather than a publicly acceddible production service. 
+The implementation uses a private CA and a locally issued server certificate. It is intended for a controlled homelab environment rather than a publicly accessible production service. 
 
 The investigation does not attempt to build a publicly trusted certificate authority, deploy a production PKI, or expose the vulnerable applications to the public internet.
 
@@ -716,7 +716,7 @@ getent hosts monkeytype.local
 
 If the VM's IP address changes, update the mapping.
 
-## 5.1.2 Transfering the public Root CA certificate
+## 5.1.2 Transferring the public Root CA certificate
 
 On Kali:
 
