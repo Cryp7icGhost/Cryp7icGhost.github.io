@@ -7,7 +7,7 @@ main:
     url: /year-archive
 
   - title: "Research"
-    url: /research.html
+    url: /research
 
   - title: "Projects"
     url: /projects
