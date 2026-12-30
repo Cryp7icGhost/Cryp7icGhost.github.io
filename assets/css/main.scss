@@ -469,3 +469,22 @@ hr {
   margin-top: 0.35rem;
   font-weight: 600;
 }
+
+/* =========================================
+   HOMEPAGE — PUBLICATIONS
+   ========================================= */
+
+.home-publications {
+  max-width: 900px;
+  margin: 3rem auto;
+}
+
+.home-publications p {
+  color: var(--site-muted);
+  line-height: 1.6;
+}
+
+.home-publications a {
+  display: inline-block;
+  font-weight: 600;
+}
